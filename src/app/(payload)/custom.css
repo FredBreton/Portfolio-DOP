@@ -1,0 +1,4 @@
+/* Safari donne 150 px à l'icône de tri (width: min-content de Payload sur un SVG), ce qui élargit la colonne. */
+.sort-row__icon {
+  width: 22px;
+}
