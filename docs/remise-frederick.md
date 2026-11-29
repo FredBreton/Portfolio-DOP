@@ -69,6 +69,46 @@ Ils se trouvent dans Vercel, projet, Settings, Environment Variables. Ce sont de
 
 ## Avant le lancement
 
-- Choisir l'hébergement final. Le forfait gratuit de Vercel est réservé à un usage non commercial; un site qui vend des services devrait passer à Vercel Pro (environ 20 $ US par mois) ou aller ailleurs.
-- Relier frederickbreton.com au nouveau site chez Sicay. Attention : tes courriels du domaine dépendent du même réglage, à vérifier avec Sicay avant.
-- Mettre `SITE_INDEXABLE` à `true` pour que Google trouve le site.
+Dans l'ordre. Coche au fur et à mesure.
+
+### 1. Le contenu (Frédérick)
+
+- [ ] Les stills de chaque film : 6 à 12 images par film (voir le [guide d'utilisation](guide-frederick.md)).
+- [ ] Un portrait de toi.
+- [ ] Ton texte de présentation, relu en français et en anglais.
+- [ ] L'accord des productions pour montrer chaque image et vidéo sur le site.
+- [ ] Ton lien IMDb.
+
+### 2. L'hébergement
+
+- [ ] Choisir l'hébergement final. Le forfait gratuit de Vercel est réservé à un usage non commercial; un site qui vend des services devrait passer à Vercel Pro (environ 20 $ US par mois) ou aller ailleurs.
+
+### 3. Le nom de domaine (chez Sicay)
+
+- [ ] Avant de toucher quoi que ce soit, noter les réglages actuels et demander à Sicay comment garder tes courriels du domaine. Aujourd'hui : serveurs de noms `ns3.sicay.net` et `ns4.sicay.net`, courriels (MX) vers `frederickbreton.com`, ligne SPF `v=spf1 +a +mx +ip4:51.161.116.198 +ip4:167.114.100.166 ~all`.
+- [ ] Ajouter le domaine dans Vercel (projet, Settings, Domains), puis entrer chez Sicay les lignes que Vercel indique. Ne changer que les lignes du site, jamais celles des courriels (MX).
+- [ ] Vérifier que les courriels @frederickbreton.com arrivent toujours.
+
+### 4. Les réglages du site
+
+- [ ] Cloudflare R2, espace `frederick-breton-media`, Settings, CORS : ajouter `https://frederickbreton.com` (sans `/` à la fin).
+- [ ] Vercel, Environment Variables : `SITE_URL` = `https://frederickbreton.com`.
+- [ ] Vercel : `SITE_INDEXABLE` = `true`, pour que Google trouve le site.
+- [ ] Refaire une mise en ligne (Deployments, ⋯, Redeploy) pour appliquer ces réglages.
+- [ ] Inscrire le site dans Google Search Console (https://search.google.com/search-console) et y envoyer le plan du site : `https://frederickbreton.com/sitemap.xml`.
+
+### 5. Les courriels du formulaire (Brevo)
+
+- [ ] Brevo, Settings, Senders, Domains : authentifier `frederickbreton.com`. Ajouter chez Sicay les 4 lignes que Brevo affiche. Au moment de la préparation, c'étaient :
+  - TXT `@` : le code `brevo-code:…` affiché par Brevo
+  - CNAME `brevo1._domainkey` → `b1.frederickbreton-com.dkim.brevo.com`
+  - CNAME `brevo2._domainkey` → `b2.frederickbreton-com.dkim.brevo.com`
+  - TXT `_dmarc` : `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com`
+- [ ] Ajouter un expéditeur @frederickbreton.com dans Brevo, puis remplacer `SMTP_FROM` dans Vercel par cette adresse et refaire une mise en ligne.
+- [ ] Envoyer un message test depuis la page Contact et vérifier qu'il arrive (pas dans les indésirables).
+
+### 6. La vérification finale
+
+- [ ] Ouvrir le site sur ordinateur et téléphone, en français et en anglais.
+- [ ] Partager un lien sur Facebook ou LinkedIn pour vérifier l'aperçu (image et titre).
+- [ ] Envoyer une image dans l'admin pour vérifier le stockage.
